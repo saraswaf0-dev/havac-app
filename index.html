@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>𝑯𝒂𝒗𝒂𝒄</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090909;
+ color:#f5f0e7;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #80642d;
+}
+.logo{
+ font-size:30px;
+ color:#d8b66b;
+ font-weight:bold;
+}
+header span{font-size:23px}
+.stories{
+ display:flex;
+ gap:16px;
+ overflow:auto;
+ padding:18px;
+ border-bottom:1px solid #29231a;
+}
+.story{text-align:center;min-width:65px;font-size:12px}
+.circle{
+ width:60px;height:60px;
+ border:2px solid #c6a45c;
+ border-radius:50%;
+ display:grid;place-items:center;
+ font-size:24px;
+ margin:auto auto 7px;
+ background:#19140c;
+}
+.welcome{padding:20px}
+.welcome h2{color:#d8b66b}
+.post{
+ margin:12px;
+ padding:16px;
+ border:1px solid #65502a;
+ border-radius:16px;
+ background:#12110e;
+}
+.post-head{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.avatar{
+ width:40px;height:40px;
+ border-radius:50%;
+ background:#9d7a39;
+ display:grid;place-items:center;
+}
+.post-image{
+ margin-top:15px;
+ height:180px;
+ border-radius:12px;
+ background:linear-gradient(140deg,#292015,#090909);
+ display:grid;
+ place-items:center;
+ color:#d8b66b;
+ font-size:28px;
+}
+.actions{
+ display:flex;
+ justify-content:space-around;
+ padding-top:15px;
+ color:#d8b66b;
+}
+nav{
+ position:fixed;
+ bottom:0;left:0;right:0;
+ background:#111;
+ border-top:1px solid #80642d;
+ display:flex;
+ justify-content:space-around;
+ padding:13px 5px;
+}
+nav button{
+ background:none;border:0;
+ color:#d7bd82;
+ font-size:13px;
+}
+nav button b{display:block;font-size:21px;margin-bottom:4px}
+main{padding-bottom:85px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">𝑯𝒂𝒗𝒂𝒄</div>
+ <span>♡　♧</span>
+</header>
+
+<main>
+ <section class="stories">
+  <div class="story"><div class="circle">＋</div>قصتك</div>
+  <div class="story"><div class="circle">👑</div>Queen</div>
+  <div class="story"><div class="circle">🌹</div>Sarah</div>
+  <div class="story"><div class="circle">✨</div>Dream</div>
+  <div class="story"><div class="circle">🦋</div>Friends</div>
+ </section>
+
+ <section class="welcome">
+  <h2>أهلاً بك في 𝑯𝒂𝒗𝒂𝒄</h2>
+  <p>مساحتك للمشاركة والتواصل والتعبير عن نفسك.</p>
+ </section>
+
+ <article class="post">
+  <div class="post-head">
+   <div class="avatar">👑</div>
+   <div><b>Queen</b><br><small>منذ قليل</small></div>
+  </div>
+  <p>أجمل اللحظات تبدأ بابتسامة ✨</p>
+  <div class="post-image">𝑯𝒂𝒗𝒂𝒄</div>
+  <div class="actions">
+   <span>♡ إعجاب</span>
+   <span>◯ تعليق</span>
+   <span>↗ مشاركة</span>
+  </div>
+ </article>
+</main>
+
+<nav>
+ <button><b>⌂</b>الرئيسية</button>
+ <button><b>◎</b>اكتشف</button>
+ <button><b>＋</b>إضافة</button>
+ <button><b>✉</b>الرسائل</button>
+ <button><b>♙</b>حسابي</button>
+</nav>
+
+</body>
+</html>
