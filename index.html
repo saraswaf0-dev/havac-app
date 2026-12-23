@@ -1,147 +1,243 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#090a0d">
 <title>𝑯𝒂𝒗𝒂𝒄</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#090909;
- color:#f5f0e7;
- font-family:Arial,sans-serif;
+ margin:0;background:#090a0d;color:#f4f1e9;
+ font-family:Arial,sans-serif;padding-bottom:85px
 }
+:root{--gold:#c9a75b;--silver:#c5c9d0;--panel:#15171c}
 header{
- padding:22px 18px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #80642d;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:17px 16px;border-bottom:1px solid #292b30;
+ position:sticky;top:0;background:#090a0d;z-index:5
 }
-.logo{
- font-size:30px;
- color:#d8b66b;
- font-weight:bold;
-}
-header span{font-size:23px}
-.stories{
- display:flex;
- gap:16px;
- overflow:auto;
- padding:18px;
- border-bottom:1px solid #29231a;
-}
-.story{text-align:center;min-width:65px;font-size:12px}
+.logo{font-size:29px;font-weight:bold;color:var(--silver)}
+.logo span{color:var(--gold)}
+.head-actions{display:flex;gap:10px}
 .circle{
- width:60px;height:60px;
- border:2px solid #c6a45c;
- border-radius:50%;
- display:grid;place-items:center;
- font-size:24px;
- margin:auto auto 7px;
- background:#19140c;
+ border:1px solid #393b40;border-radius:50%;
+ width:39px;height:39px;display:grid;place-items:center;
+ color:var(--gold);font-size:18px
 }
-.welcome{padding:20px}
-.welcome h2{color:#d8b66b}
-.post{
- margin:12px;
- padding:16px;
- border:1px solid #65502a;
- border-radius:16px;
- background:#12110e;
+.coins{
+ margin:15px 16px;padding:13px;border:1px solid #806a3d;
+ border-radius:13px;background:linear-gradient(110deg,#211c12,#15171c);
+ display:flex;justify-content:space-between;align-items:center
 }
-.post-head{
- display:flex;
- align-items:center;
- gap:10px;
+.coin-name{color:var(--gold);font-weight:bold}
+.small{font-size:12px;color:#a7a9ad;margin-top:5px}
+.gold-btn{
+ background:linear-gradient(120deg,#e0c47f,#a9843d);
+ color:#111;border:0;border-radius:9px;padding:9px 15px;
+ font-weight:bold
+}
+.section{padding:15px 16px}
+.section-title{font-size:18px;font-weight:bold;margin-bottom:13px}
+.stories{display:flex;gap:13px;overflow-x:auto;padding-bottom:7px}
+.story{
+ min-width:68px;text-align:center;font-size:12px;color:#c9c9c9
+}
+.story-ring{
+ width:62px;height:62px;border-radius:50%;padding:3px;
+ border:2px solid var(--gold);margin:auto auto 7px;
+ display:grid;place-items:center;background:#202127
 }
 .avatar{
- width:40px;height:40px;
- border-radius:50%;
- background:#9d7a39;
- display:grid;place-items:center;
+ width:100%;height:100%;border-radius:50%;
+ display:grid;place-items:center;background:#30333b;
+ color:var(--gold);font-size:23px
 }
-.post-image{
- margin-top:15px;
- height:180px;
- border-radius:12px;
- background:linear-gradient(140deg,#292015,#090909);
- display:grid;
- place-items:center;
- color:#d8b66b;
- font-size:28px;
+.create{
+ margin:5px 16px 18px;padding:13px;
+ background:var(--panel);border:1px solid #303239;
+ border-radius:13px
 }
-.actions{
- display:flex;
- justify-content:space-around;
- padding-top:15px;
- color:#d8b66b;
+.create-top{display:flex;align-items:center;gap:10px}
+.create input{
+ flex:1;min-width:0;background:#22242a;border:1px solid #393b40;
+ border-radius:20px;padding:12px;color:white
 }
+.post{
+ margin:12px 16px;background:var(--panel);
+ border:1px solid #303239;border-radius:14px;overflow:hidden
+}
+.post-head{display:flex;align-items:center;gap:10px;padding:13px}
+.post-user{font-weight:bold}
+.post-time{font-size:11px;color:#999;margin-top:5px}
+.post-menu{margin-right:auto;color:#aaa}
+.post-text{padding:0 14px 14px;line-height:1.8}
+.post-photo{
+ height:230px;display:grid;place-items:center;
+ background:radial-gradient(circle at center,#38332a,#17191e 70%);
+ color:var(--gold);font-size:35px
+}
+.post-actions{
+ display:flex;justify-content:space-around;padding:13px;
+ border-top:1px solid #303239;color:#c8c8c8
+}
+.action{cursor:pointer;font-size:14px}
+.action.active{color:var(--gold)}
 nav{
- position:fixed;
- bottom:0;left:0;right:0;
- background:#111;
- border-top:1px solid #80642d;
- display:flex;
- justify-content:space-around;
- padding:13px 5px;
+ position:fixed;bottom:0;right:0;left:0;z-index:10;
+ background:#111318;border-top:1px solid #34363b;
+ display:flex;justify-content:space-around;padding:10px 3px 13px
 }
-nav button{
- background:none;border:0;
- color:#d7bd82;
- font-size:13px;
+.nav-item{text-align:center;color:#92949a;font-size:11px;cursor:pointer}
+.nav-item b{display:block;font-size:21px;margin-bottom:4px}
+.nav-item.selected{color:var(--gold)}
+.page{display:none}
+.page.active{display:block}
+.empty{
+ margin:30px 16px;padding:35px 15px;text-align:center;
+ background:var(--panel);border:1px solid #303239;
+ border-radius:14px;color:#c7c7c7;line-height:2
 }
-nav button b{display:block;font-size:21px;margin-bottom:4px}
-main{padding-bottom:85px}
+.toast{
+ position:fixed;bottom:85px;left:50%;transform:translateX(-50%);
+ background:#29251c;border:1px solid var(--gold);
+ color:white;padding:12px 18px;border-radius:10px;
+ display:none;z-index:20;white-space:nowrap
+}
+h2{font-size:21px;color:var(--silver)}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">𝑯𝒂𝒗𝒂𝒄</div>
- <span>♡　♧</span>
+ <div class="logo">𝑯𝒂𝒗𝒂𝒄<span> ✦</span></div>
+ <div class="head-actions">
+  <div class="circle" onclick="notify('البحث قريبًا')">⌕</div>
+  <div class="circle" onclick="notify('الإشعارات قريبًا')">♧</div>
+ </div>
 </header>
 
+<div class="coins">
+ <div>
+  <div class="coin-name">𝑯𝒂𝒗𝒂𝒄 𝑪𝒐𝒊𝒏𝒔 ✦</div>
+  <div class="small">محفظتك ورصيد عملاتك</div>
+ </div>
+ <button class="gold-btn" onclick="notify('الشحن سيتم تفعيله لاحقًا')">شحن +</button>
+</div>
+
 <main>
- <section class="stories">
-  <div class="story"><div class="circle">＋</div>قصتك</div>
-  <div class="story"><div class="circle">👑</div>Queen</div>
-  <div class="story"><div class="circle">🌹</div>Sarah</div>
-  <div class="story"><div class="circle">✨</div>Dream</div>
-  <div class="story"><div class="circle">🦋</div>Friends</div>
- </section>
+ <div class="page active" id="home">
+  <section class="section">
+   <div class="section-title">القصص <span style="color:#999;font-size:12px">24 ساعة</span></div>
+   <div class="stories">
+    <div class="story" onclick="notify('إضافة قصة قريبًا')">
+     <div class="story-ring"><div class="avatar">＋</div></div>قصتك
+    </div>
+    <div class="story"><div class="story-ring"><div class="avatar">م</div></div>مريم</div>
+    <div class="story"><div class="story-ring"><div class="avatar">س</div></div>سارة</div>
+    <div class="story"><div class="story-ring"><div class="avatar">ن</div></div>نور</div>
+    <div class="story"><div class="story-ring"><div class="avatar">ر</div></div>ريهام</div>
+   </div>
+  </section>
 
- <section class="welcome">
-  <h2>أهلاً بك في 𝑯𝒂𝒗𝒂𝒄</h2>
-  <p>مساحتك للمشاركة والتواصل والتعبير عن نفسك.</p>
- </section>
+  <div class="create">
+   <div class="create-top">
+    <div class="circle">♛</div>
+    <input id="postInput" placeholder="بماذا تفكرين اليوم؟">
+    <button class="gold-btn" onclick="addPost()">نشر</button>
+   </div>
+  </div>
 
- <article class="post">
-  <div class="post-head">
-   <div class="avatar">👑</div>
-   <div><b>Queen</b><br><small>منذ قليل</small></div>
+  <div id="posts">
+   <article class="post">
+    <div class="post-head">
+     <div class="circle">م</div>
+     <div><div class="post-user">مريم</div><div class="post-time">منذ 10 دقائق · 🌐 عام</div></div>
+     <div class="post-menu">•••</div>
+    </div>
+    <div class="post-text">مساء الجمال على كل أعضاء 𝑯𝒂𝒗𝒂𝒄 ✨🖤</div>
+    <div class="post-photo">𝑯𝒂𝒗𝒂𝒄 ✦</div>
+    <div class="post-actions">
+     <span class="action" onclick="like(this)">♡ إعجاب</span>
+     <span class="action" onclick="notify('التعليقات قريبًا')">♧ تعليق</span>
+     <span class="action" onclick="notify('المشاركة قريبًا')">↗ مشاركة</span>
+    </div>
+   </article>
   </div>
-  <p>أجمل اللحظات تبدأ بابتسامة ✨</p>
-  <div class="post-image">𝑯𝒂𝒗𝒂𝒄</div>
-  <div class="actions">
-   <span>♡ إعجاب</span>
-   <span>◯ تعليق</span>
-   <span>↗ مشاركة</span>
+ </div>
+
+ <div class="page" id="friends">
+  <section class="section"><h2>الأصدقاء ♛</h2></section>
+  <div class="empty">هنا هتلاقي أصدقاءك وطلبات الصداقة ❤️</div>
+ </div>
+
+ <div class="page" id="chat">
+  <section class="section"><h2>الرسائل ✉</h2></section>
+  <div class="empty">محادثاتك الخاصة هتظهر هنا.</div>
+ </div>
+
+ <div class="page" id="rooms">
+  <section class="section"><h2>الغرف الصوتية ♫</h2></section>
+  <div class="empty">غرف صوتية عامة ومحادثات مباشرة 🎙️</div>
+ </div>
+
+ <div class="page" id="profile">
+  <section class="section"><h2>ملفي الشخصي ♛</h2></section>
+  <div class="empty">
+   <div style="font-size:55px;color:#c9a75b">♛</div>
+   <h2>مرحبًا بكِ في 𝑯𝒂𝒗𝒂𝒄</h2>
+   ملفك الشخصي ومساحتك الخاصة.
   </div>
- </article>
+ </div>
 </main>
 
 <nav>
- <button><b>⌂</b>الرئيسية</button>
- <button><b>◎</b>اكتشف</button>
- <button><b>＋</b>إضافة</button>
- <button><b>✉</b>الرسائل</button>
- <button><b>♙</b>حسابي</button>
+ <div class="nav-item selected" onclick="showPage('home',this)"><b>⌂</b>الرئيسية</div>
+ <div class="nav-item" onclick="showPage('friends',this)"><b>♧</b>الأصدقاء</div>
+ <div class="nav-item" onclick="showPage('chat',this)"><b>✉</b>الرسائل</div>
+ <div class="nav-item" onclick="showPage('rooms',this)"><b>♫</b>الغرف</div>
+ <div class="nav-item" onclick="showPage('profile',this)"><b>♙</b>حسابي</div>
 </nav>
 
+<div class="toast" id="toast"></div>
+
+<script>
+function showPage(id,el){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('selected'));
+ el.classList.add('selected');
+ window.scrollTo(0,0);
+}
+function notify(message){
+ const t=document.getElementById('toast');
+ t.textContent=message;t.style.display='block';
+ setTimeout(()=>t.style.display='none',2300);
+}
+function like(el){
+ el.classList.toggle('active');
+ el.textContent=el.classList.contains('active')?'♥ أعجبني':'♡ إعجاب';
+}
+function addPost(){
+ const input=document.getElementById('postInput');
+ const value=input.value.trim();
+ if(!value){notify('اكتبي شيئًا أولًا');return;}
+ const post=document.createElement('article');
+ post.className='post';
+ post.innerHTML=
+ '<div class="post-head"><div class="circle">♛</div>'+
+ '<div><div class="post-user">عضو جديد</div>'+
+ '<div class="post-time">الآن · 🌐 عام</div></div></div>'+
+ '<div class="post-text"></div>'+
+ '<div class="post-actions"><span class="action" onclick="like(this)">♡ إعجاب</span>'+
+ '<span class="action" onclick="notify(\'التعليقات قريبًا\')">♧ تعليق</span>'+
+ '<span class="action" onclick="notify(\'المشاركة قريبًا\')">↗ مشاركة</span></div>';
+ post.querySelector('.post-text').textContent=value;
+ document.getElementById('posts').prepend(post);
+ input.value='';
+ notify('تمت إضافة المنشور للمعاينة');
+}
+</script>
 </body>
 </html>
