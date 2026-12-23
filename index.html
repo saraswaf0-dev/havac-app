@@ -4,239 +4,423 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090a0d">
+<meta name="theme-color" content="#090909">
 <title>𝑯𝒂𝒗𝒂𝒄</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090a0d;color:#f4f1e9;
- font-family:Arial,sans-serif;padding-bottom:85px
+:root {
+  --bg:#090909;
+  --panel:#151515;
+  --panel2:#202020;
+  --gold:#d6b46b;
+  --silver:#c6c6c6;
+  --text:#f4f0e8;
+  --muted:#999;
+  --border:#37322a;
 }
-:root{--gold:#c9a75b;--silver:#c5c9d0;--panel:#15171c}
-header{
- display:flex;align-items:center;justify-content:space-between;
- padding:17px 16px;border-bottom:1px solid #292b30;
- position:sticky;top:0;background:#090a0d;z-index:5
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Tahoma,sans-serif;
 }
-.logo{font-size:29px;font-weight:bold;color:var(--silver)}
-.logo span{color:var(--gold)}
-.head-actions{display:flex;gap:10px}
-.circle{
- border:1px solid #393b40;border-radius:50%;
- width:39px;height:39px;display:grid;place-items:center;
- color:var(--gold);font-size:18px
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+header {
+  position:sticky;top:0;z-index:5;
+  background:#0c0c0c;
+  border-bottom:1px solid var(--border);
+  padding:15px;
+  display:flex;align-items:center;
+  justify-content:space-between;
 }
-.coins{
- margin:15px 16px;padding:13px;border:1px solid #806a3d;
- border-radius:13px;background:linear-gradient(110deg,#211c12,#15171c);
- display:flex;justify-content:space-between;align-items:center
+.logo {
+  font-family:Georgia,serif;
+  font-size:27px;font-weight:bold;
+  color:var(--gold);
 }
-.coin-name{color:var(--gold);font-weight:bold}
-.small{font-size:12px;color:#a7a9ad;margin-top:5px}
-.gold-btn{
- background:linear-gradient(120deg,#e0c47f,#a9843d);
- color:#111;border:0;border-radius:9px;padding:9px 15px;
- font-weight:bold
+.coins {
+  color:var(--gold);
+  background:#211c12;
+  border:1px solid #66522b;
+  padding:9px 12px;border-radius:20px;
+  font-size:13px;
 }
-.section{padding:15px 16px}
-.section-title{font-size:18px;font-weight:bold;margin-bottom:13px}
-.stories{display:flex;gap:13px;overflow-x:auto;padding-bottom:7px}
-.story{
- min-width:68px;text-align:center;font-size:12px;color:#c9c9c9
+main {max-width:850px;margin:auto;padding:15px 12px 95px}
+.page {display:none}
+.page.active {display:block}
+h2 {color:var(--gold);font-size:20px}
+h3 {font-size:16px}
+.card {
+  background:linear-gradient(145deg,#1b1b1b,#111);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:15px;margin:12px 0;
 }
-.story-ring{
- width:62px;height:62px;border-radius:50%;padding:3px;
- border:2px solid var(--gold);margin:auto auto 7px;
- display:grid;place-items:center;background:#202127
+.gold {color:var(--gold)}
+.muted {color:var(--muted);font-size:13px}
+.stories {
+  display:flex;gap:13px;overflow-x:auto;
+  padding:10px 0 17px;
 }
-.avatar{
- width:100%;height:100%;border-radius:50%;
- display:grid;place-items:center;background:#30333b;
- color:var(--gold);font-size:23px
+.story {min-width:65px;text-align:center;font-size:12px}
+.story-circle {
+  width:57px;height:57px;border-radius:50%;
+  border:2px solid var(--gold);
+  display:grid;place-items:center;
+  margin:auto auto 7px;
+  background:#242019;font-size:23px;
 }
-.create{
- margin:5px 16px 18px;padding:13px;
- background:var(--panel);border:1px solid #303239;
- border-radius:13px
+.avatar {
+  width:43px;height:43px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#29251d;border:1px solid var(--gold);
+  color:var(--gold);font-size:20px;flex-shrink:0;
 }
-.create-top{display:flex;align-items:center;gap:10px}
-.create input{
- flex:1;min-width:0;background:#22242a;border:1px solid #393b40;
- border-radius:20px;padding:12px;color:white
+.row {display:flex;align-items:center;gap:11px}
+.between {justify-content:space-between}
+.post-input, input, textarea {
+  width:100%;background:#101010;color:white;
+  border:1px solid #494236;border-radius:11px;
+  padding:12px;outline:none;margin:7px 0;
 }
-.post{
- margin:12px 16px;background:var(--panel);
- border:1px solid #303239;border-radius:14px;overflow:hidden
+textarea {resize:vertical;min-height:75px}
+.btn {
+  background:linear-gradient(120deg,#a98a4c,#e5c985);
+  color:#17130b;border:0;border-radius:11px;
+  padding:10px 15px;font-weight:bold;
 }
-.post-head{display:flex;align-items:center;gap:10px;padding:13px}
-.post-user{font-weight:bold}
-.post-time{font-size:11px;color:#999;margin-top:5px}
-.post-menu{margin-right:auto;color:#aaa}
-.post-text{padding:0 14px 14px;line-height:1.8}
-.post-photo{
- height:230px;display:grid;place-items:center;
- background:radial-gradient(circle at center,#38332a,#17191e 70%);
- color:var(--gold);font-size:35px
+.btn-dark {
+  background:#252525;color:var(--silver);
+  border:1px solid #514a3d;border-radius:10px;
+  padding:9px 12px;
 }
-.post-actions{
- display:flex;justify-content:space-around;padding:13px;
- border-top:1px solid #303239;color:#c8c8c8
+.btn-danger {background:#5b2020;color:white;border:0;border-radius:9px;padding:9px}
+.actions {display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.nav {
+  position:fixed;bottom:0;left:0;right:0;z-index:8;
+  background:#111;border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;
+  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
 }
-.action{cursor:pointer;font-size:14px}
-.action.active{color:var(--gold)}
-nav{
- position:fixed;bottom:0;right:0;left:0;z-index:10;
- background:#111318;border-top:1px solid #34363b;
- display:flex;justify-content:space-around;padding:10px 3px 13px
+.nav button {
+  background:none;border:0;color:#aaa;
+  font-size:11px;display:flex;flex-direction:column;
+  align-items:center;gap:5px;min-width:55px;
 }
-.nav-item{text-align:center;color:#92949a;font-size:11px;cursor:pointer}
-.nav-item b{display:block;font-size:21px;margin-bottom:4px}
-.nav-item.selected{color:var(--gold)}
-.page{display:none}
-.page.active{display:block}
-.empty{
- margin:30px 16px;padding:35px 15px;text-align:center;
- background:var(--panel);border:1px solid #303239;
- border-radius:14px;color:#c7c7c7;line-height:2
+.nav button span {font-size:20px}
+.nav button.active {color:var(--gold)}
+.room {
+  background:radial-gradient(circle at top,#332817,#151515 65%);
+  text-align:center;padding:20px 12px;
 }
-.toast{
- position:fixed;bottom:85px;left:50%;transform:translateX(-50%);
- background:#29251c;border:1px solid var(--gold);
- color:white;padding:12px 18px;border-radius:10px;
- display:none;z-index:20;white-space:nowrap
+.room-title {font-size:21px;color:var(--gold)}
+.seats {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:17px;margin:22px 0;
 }
-h2{font-size:21px;color:var(--silver)}
+.seat {text-align:center;font-size:12px}
+.seat .avatar {width:54px;height:54px;margin:auto auto 7px}
+.listeners {
+  display:flex;flex-wrap:wrap;gap:10px;
+  justify-content:center;margin:15px 0;
+}
+.listener {font-size:11px;text-align:center}
+.listener .avatar {margin:auto auto 5px;width:38px;height:38px}
+.vip {
+  background:linear-gradient(135deg,#3a2b12,#17130b);
+  border:1px solid var(--gold);
+}
+.stat {text-align:center;flex:1}
+.stat strong {display:block;color:var(--gold);font-size:20px}
+.menu-item {
+  display:flex;justify-content:space-between;
+  padding:14px 4px;border-bottom:1px solid #302d27;
+}
+.hidden {display:none!important}
+footer {text-align:center;color:#777;font-size:11px;padding:20px}
+@media(min-width:650px) {
+  main {padding-top:25px}
+  .nav {max-width:850px;left:50%;transform:translateX(-50%);border-radius:15px 15px 0 0}
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">𝑯𝒂𝒗𝒂𝒄<span> ✦</span></div>
- <div class="head-actions">
-  <div class="circle" onclick="notify('البحث قريبًا')">⌕</div>
-  <div class="circle" onclick="notify('الإشعارات قريبًا')">♧</div>
- </div>
+  <div class="logo">𝑯𝒂𝒗𝒂𝒄</div>
+  <div class="coins">✦ 𝑯𝒂𝒗𝒂𝒄 𝑪𝒐𝒊𝒏𝒔: <b id="coinCount">0</b></div>
 </header>
 
-<div class="coins">
- <div>
-  <div class="coin-name">𝑯𝒂𝒗𝒂𝒄 𝑪𝒐𝒊𝒏𝒔 ✦</div>
-  <div class="small">محفظتك ورصيد عملاتك</div>
- </div>
- <button class="gold-btn" onclick="notify('الشحن سيتم تفعيله لاحقًا')">شحن +</button>
-</div>
-
 <main>
- <div class="page active" id="home">
-  <section class="section">
-   <div class="section-title">القصص <span style="color:#999;font-size:12px">24 ساعة</span></div>
-   <div class="stories">
-    <div class="story" onclick="notify('إضافة قصة قريبًا')">
-     <div class="story-ring"><div class="avatar">＋</div></div>قصتك
-    </div>
-    <div class="story"><div class="story-ring"><div class="avatar">م</div></div>مريم</div>
-    <div class="story"><div class="story-ring"><div class="avatar">س</div></div>سارة</div>
-    <div class="story"><div class="story-ring"><div class="avatar">ن</div></div>نور</div>
-    <div class="story"><div class="story-ring"><div class="avatar">ر</div></div>ريهام</div>
-   </div>
-  </section>
 
-  <div class="create">
-   <div class="create-top">
-    <div class="circle">♛</div>
-    <input id="postInput" placeholder="بماذا تفكرين اليوم؟">
-    <button class="gold-btn" onclick="addPost()">نشر</button>
-   </div>
+<!-- HOME -->
+<section id="home" class="page active">
+  <h2>مرحباً بك في 𝑯𝒂𝒗𝒂𝒄 ✨</h2>
+  <div class="stories">
+    <div class="story"><div class="story-circle">＋</div>قصتك</div>
+    <div class="story"><div class="story-circle">👑</div>سارة</div>
+    <div class="story"><div class="story-circle">🌹</div>ريم</div>
+    <div class="story"><div class="story-circle">🦋</div>نور</div>
+    <div class="story"><div class="story-circle">✨</div>ليلى</div>
+  </div>
+
+  <div class="card">
+    <h3>شارك لحظاتك</h3>
+    <textarea id="postText" placeholder="بماذا تفكر اليوم؟"></textarea>
+    <button class="btn" onclick="addPost()">نشر المنشور</button>
   </div>
 
   <div id="posts">
-   <article class="post">
-    <div class="post-head">
-     <div class="circle">م</div>
-     <div><div class="post-user">مريم</div><div class="post-time">منذ 10 دقائق · 🌐 عام</div></div>
-     <div class="post-menu">•••</div>
+    <div class="card">
+      <div class="row"><div class="avatar">👑</div><div><b>𝑯𝒂𝒗𝒂𝒄</b><div class="muted">مرحباً بك في عالمك الجديد</div></div></div>
+      <p>هنا تبدأ الحكايات وتُصنع الصداقات. ❤️</p>
+      <div class="actions"><button class="btn-dark" onclick="like(this)">♡ إعجاب</button><button class="btn-dark" onclick="comment(this)">💬 تعليق</button><button class="btn-dark" onclick="sharePost()">↗ مشاركة</button></div>
     </div>
-    <div class="post-text">مساء الجمال على كل أعضاء 𝑯𝒂𝒗𝒂𝒄 ✨🖤</div>
-    <div class="post-photo">𝑯𝒂𝒗𝒂𝒄 ✦</div>
-    <div class="post-actions">
-     <span class="action" onclick="like(this)">♡ إعجاب</span>
-     <span class="action" onclick="notify('التعليقات قريبًا')">♧ تعليق</span>
-     <span class="action" onclick="notify('المشاركة قريبًا')">↗ مشاركة</span>
+  </div>
+</section>
+
+<!-- FRIENDS -->
+<section id="friends" class="page">
+  <h2>الأصدقاء والمتابعون</h2>
+  <input placeholder="ابحث عن عضو...">
+  <div class="card row between"><div class="row"><div class="avatar">🌹</div><div><b>ريم</b><div class="muted">متصلة الآن</div></div></div><button class="btn-dark" onclick="toast('طلب الصداقة تجريبي')">إضافة</button></div>
+  <div class="card row between"><div class="row"><div class="avatar">🦋</div><div><b>نور</b><div class="muted">غير متصلة</div></div></div><button class="btn-dark" onclick="toast('طلب الصداقة تجريبي')">إضافة</button></div>
+  <div class="card row between"><div class="row"><div class="avatar">✨</div><div><b>ليلى</b><div class="muted">متصلة الآن</div></div></div><button class="btn-dark" onclick="toast('طلب الصداقة تجريبي')">إضافة</button></div>
+</section>
+
+<!-- CHAT -->
+<section id="chat" class="page">
+  <h2>المحادثات الخاصة</h2>
+  <input placeholder="ابحث في المحادثات...">
+  <div class="card row" onclick="openChat('ريم')"><div class="avatar">🌹</div><div><b>ريم</b><div class="muted">اضغطي لفتح المحادثة</div></div></div>
+  <div class="card row" onclick="openChat('نور')"><div class="avatar">🦋</div><div><b>نور</b><div class="muted">اضغطي لفتح المحادثة</div></div></div>
+  <div id="chatWindow" class="card hidden">
+    <h3 id="chatName"></h3>
+    <div id="messages" style="min-height:100px"></div>
+    <input id="messageText" placeholder="اكتبي رسالتك...">
+    <button class="btn" onclick="sendMessage()">إرسال</button>
+  </div>
+</section>
+
+<!-- VOICE ROOMS -->
+<section id="rooms" class="page">
+  <h2>الغرف الصوتية ♫</h2>
+  <p class="muted">اختاري غرفة وانضمي إلى الأصدقاء.</p>
+  <div class="card room">
+    <div class="room-title">👑 مملكة هافاك</div>
+    <p class="muted">غرفة عامة • 12 مستمعاً</p>
+    <div class="seats">
+      <div class="seat"><div class="avatar">👑</div>الملكة</div>
+      <div class="seat"><div class="avatar">🌹</div>ريم</div>
+      <div class="seat"><div class="avatar">🦋</div>نور</div>
+      <div class="seat"><div class="avatar">✨</div>مقعد فارغ</div>
+      <div class="seat"><div class="avatar">＋</div>مقعد فارغ</div>
+      <div class="seat"><div class="avatar">＋</div>مقعد فارغ</div>
     </div>
-   </article>
+    <button class="btn" onclick="enterRoom('مملكة هافاك')">دخول الغرفة</button>
   </div>
- </div>
-
- <div class="page" id="friends">
-  <section class="section"><h2>الأصدقاء ♛</h2></section>
-  <div class="empty">هنا هتلاقي أصدقاءك وطلبات الصداقة ❤️</div>
- </div>
-
- <div class="page" id="chat">
-  <section class="section"><h2>الرسائل ✉</h2></section>
-  <div class="empty">محادثاتك الخاصة هتظهر هنا.</div>
- </div>
-
- <div class="page" id="rooms">
-  <section class="section"><h2>الغرف الصوتية ♫</h2></section>
-  <div class="empty">غرف صوتية عامة ومحادثات مباشرة 🎙️</div>
- </div>
-
- <div class="page" id="profile">
-  <section class="section"><h2>ملفي الشخصي ♛</h2></section>
-  <div class="empty">
-   <div style="font-size:55px;color:#c9a75b">♛</div>
-   <h2>مرحبًا بكِ في 𝑯𝒂𝒗𝒂𝒄</h2>
-   ملفك الشخصي ومساحتك الخاصة.
+  <div class="card room">
+    <div class="room-title">🌙 سهرات الأصدقاء</div>
+    <p class="muted">غرفة عامة • 7 مستمعين</p>
+    <button class="btn" onclick="enterRoom('سهرات الأصدقاء')">دخول الغرفة</button>
   </div>
- </div>
+  <div id="activeRoom" class="card room hidden">
+    <h2 id="activeRoomName"></h2>
+    <p class="muted">واجهة تجريبية للغرفة الصوتية</p>
+    <div class="seats">
+      <div class="seat"><div class="avatar">👑</div>المشرف</div>
+      <div class="seat"><div class="avatar">🌹</div>متحدث</div>
+      <div class="seat"><div class="avatar">🦋</div>متحدث</div>
+    </div>
+    <div class="actions" style="justify-content:center">
+      <button class="btn" id="micButton" onclick="toggleMic()">🎙️ تشغيل المايك</button>
+      <button class="btn-dark" id="muteButton" onclick="toggleMute()">🔊 كتم الصوت عندي</button>
+      <button class="btn-dark" onclick="toast('طلب التحدث تجريبي')">✋ طلب التحدث</button>
+      <button class="btn-dark" onclick="toast('إرسال هدية تجريبي')">🎁 هدية</button>
+      <button class="btn-danger" onclick="leaveRoom()">مغادرة الغرفة</button>
+    </div>
+    <p class="muted" id="roomStatus">الميك مغلق • الصوت مسموع</p>
+  </div>
+</section>
+
+<!-- WALLET -->
+<section id="wallet" class="page">
+  <h2>المحفظة</h2>
+  <div class="card vip">
+    <div class="muted">رصيدك</div>
+    <h2><span id="walletCoins">0</span> 𝑯𝒂𝒗𝒂𝒄 𝑪𝒐𝒊𝒏𝒔</h2>
+    <button class="btn" onclick="toast('سيتم ربط الشحن والدفع لاحقاً')">شحن العملات</button>
+  </div>
+  <div class="card">
+    <h3>طرق الشحن</h3>
+    <p>Vodafone Cash</p>
+    <p class="muted">سيتم تفعيل الدفع بعد إعداد نظام دفع آمن ومراجعة التحويلات.</p>
+  </div>
+  <div class="card">
+    <h3>الهدايا</h3>
+    <div class="row between"><span>🌹 وردة</span><b class="gold">10 عملات</b></div>
+    <div class="row between"><span>👑 تاج</span><b class="gold">100 عملة</b></div>
+    <div class="row between"><span>💎 ألماسة</span><b class="gold">250 عملة</b></div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+  <h2>الملف الشخصي</h2>
+  <div class="card" style="text-align:center">
+    <div class="avatar" style="width:85px;height:85px;font-size:35px;margin:auto">👑</div>
+    <h2 id="profileName">عضو جديد</h2>
+    <p class="gold">عضو في 𝑯𝒂𝒗𝒂𝒄</p>
+    <div class="row">
+      <div class="stat"><strong>0</strong><span class="muted">منشورات</span></div>
+      <div class="stat"><strong>0</strong><span class="muted">أصدقاء</span></div>
+      <div class="stat"><strong>0</strong><span class="muted">متابعون</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>إعدادات الحساب</h3>
+    <input id="nameInput" placeholder="اسم العرض">
+    <button class="btn" onclick="saveName()">حفظ الاسم</button>
+    <div class="menu-item"><span>نوع الحساب</span><span class="gold">عام</span></div>
+    <div class="menu-item"><span>الخصوصية</span><span>الإعدادات</span></div>
+    <div class="menu-item"><span>الإشعارات</span><span>الإعدادات</span></div>
+  </div>
+  <div class="card vip">
+    <h3>👑 عضوية VIP</h3>
+    <p>مميزات وامتيازات حصرية لأعضاء VIP.</p>
+    <button class="btn" onclick="toast('سيتم تفعيل اشتراك VIP لاحقاً')">اكتشفي VIP</button>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="page">
+  <h2>لوحة الإدارة</h2>
+  <div class="card vip">
+    <h3>مرحباً بمديرة 𝑯𝒂𝒗𝒂𝒄</h3>
+    <p class="muted">واجهة تجريبية لإدارة التطبيق.</p>
+  </div>
+  <div class="card">
+    <div class="menu-item"><span>إدارة الأعضاء</span><span class="gold">›</span></div>
+    <div class="menu-item"><span>إدارة المشرفين</span><span class="gold">›</span></div>
+    <div class="menu-item"><span>طلبات شحن العملات</span><span class="gold">›</span></div>
+    <div class="menu-item"><span>إدارة VIP</span><span class="gold">›</span></div>
+    <div class="menu-item"><span>إدارة الهدايا والإطارات</span><span class="gold">›</span></div>
+    <div class="menu-item"><span>البلاغات والحظر</span><span class="gold">›</span></div>
+    <div class="menu-item"><span>الثيمات والألوان</span><span class="gold">›</span></div>
+  </div>
+  <p class="muted">هذه ليست لوحة إدارة آمنة بعد؛ سيتم ربطها بصلاحيات المالك والمشرفين في الخادم.</p>
+</section>
+
+<footer>𝑯𝒂𝒗𝒂𝒄 • عالمك، أصدقاؤك، حكايتك</footer>
 </main>
 
-<nav>
- <div class="nav-item selected" onclick="showPage('home',this)"><b>⌂</b>الرئيسية</div>
- <div class="nav-item" onclick="showPage('friends',this)"><b>♧</b>الأصدقاء</div>
- <div class="nav-item" onclick="showPage('chat',this)"><b>✉</b>الرسائل</div>
- <div class="nav-item" onclick="showPage('rooms',this)"><b>♫</b>الغرف</div>
- <div class="nav-item" onclick="showPage('profile',this)"><b>♙</b>حسابي</div>
+<nav class="nav">
+  <button class="active" onclick="showPage('home',this)"><span>⌂</span>الرئيسية</button>
+  <button onclick="showPage('friends',this)"><span>♧</span>الأصدقاء</button>
+  <button onclick="showPage('chat',this)"><span>✉</span>الدردشة</button>
+  <button onclick="showPage('rooms',this)"><span>♫</span>الغرف</button>
+  <button onclick="showPage('wallet',this)"><span>✦</span>المحفظة</button>
+  <button onclick="showPage('profile',this)"><span>♙</span>حسابي</button>
+  <button onclick="showPage('admin',this)"><span>⚙</span>الإدارة</button>
 </nav>
 
-<div class="toast" id="toast"></div>
-
 <script>
-function showPage(id,el){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('selected'));
- el.classList.add('selected');
- window.scrollTo(0,0);
+let coins = 0;
+let micOn = false;
+let muted = false;
+let currentChat = '';
+
+function showPage(id,button) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  window.scrollTo(0,0);
 }
-function notify(message){
- const t=document.getElementById('toast');
- t.textContent=message;t.style.display='block';
- setTimeout(()=>t.style.display='none',2300);
+
+function toast(message) {
+  let old=document.getElementById('toast');
+  if(old) old.remove();
+  let el=document.createElement('div');
+  el.id='toast';
+  el.textContent=message;
+  el.style.cssText='position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#29251d;color:#e5c985;padding:13px 18px;border:1px solid #a98a4c;border-radius:12px;z-index:20;text-align:center;width:max-content;max-width:90%';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2600);
 }
-function like(el){
- el.classList.toggle('active');
- el.textContent=el.classList.contains('active')?'♥ أعجبني':'♡ إعجاب';
+
+function addPost() {
+  let input=document.getElementById('postText');
+  let value=input.value.trim();
+  if(!value){toast('اكتبي شيئاً أولاً');return;}
+  let post=document.createElement('div');
+  post.className='card';
+  let name=document.getElementById('profileName').textContent;
+  post.innerHTML='<div class="row"><div class="avatar">👑</div><b></b></div><p></p><div class="actions"><button class="btn-dark" onclick="like(this)">♡ إعجاب</button><button class="btn-dark" onclick="comment(this)">💬 تعليق</button><button class="btn-dark" onclick="sharePost()">↗ مشاركة</button></div>';
+  post.querySelector('b').textContent=name;
+  post.querySelector('p').textContent=value;
+  document.getElementById('posts').prepend(post);
+  input.value='';
+  toast('تمت إضافة المنشور على هذه الصفحة');
 }
-function addPost(){
- const input=document.getElementById('postInput');
- const value=input.value.trim();
- if(!value){notify('اكتبي شيئًا أولًا');return;}
- const post=document.createElement('article');
- post.className='post';
- post.innerHTML=
- '<div class="post-head"><div class="circle">♛</div>'+
- '<div><div class="post-user">عضو جديد</div>'+
- '<div class="post-time">الآن · 🌐 عام</div></div></div>'+
- '<div class="post-text"></div>'+
- '<div class="post-actions"><span class="action" onclick="like(this)">♡ إعجاب</span>'+
- '<span class="action" onclick="notify(\'التعليقات قريبًا\')">♧ تعليق</span>'+
- '<span class="action" onclick="notify(\'المشاركة قريبًا\')">↗ مشاركة</span></div>';
- post.querySelector('.post-text').textContent=value;
- document.getElementById('posts').prepend(post);
- input.value='';
- notify('تمت إضافة المنشور للمعاينة');
+function like(button) {
+  button.textContent=button.textContent.includes('♡')?'♥ أعجبني':'♡ إعجاب';
+}
+function comment(button) {
+  let value=prompt('اكتبي تعليقك');
+  if(value) toast('تم تسجيل التعليق في العرض التجريبي');
+}
+function sharePost(){toast('المشاركة ستُفعّل بعد ربط النظام');}
+
+function openChat(name) {
+  currentChat=name;
+  document.getElementById('chatWindow').classList.remove('hidden');
+  document.getElementById('chatName').textContent='محادثة '+name;
+}
+function sendMessage() {
+  let input=document.getElementById('messageText');
+  if(!input.value.trim())return;
+  let msg=document.createElement('p');
+  msg.textContent='أنتِ: '+input.value;
+  msg.style.cssText='background:#29251d;padding:10px;border-radius:10px';
+  document.getElementById('messages').appendChild(msg);
+  input.value='';
+}
+
+function enterRoom(name) {
+  document.getElementById('activeRoom').classList.remove('hidden');
+  document.getElementById('activeRoomName').textContent=name;
+  toast('دخلتِ الغرفة في العرض التجريبي');
+  document.getElementById('activeRoom').scrollIntoView({behavior:'smooth'});
+}
+function leaveRoom() {
+  document.getElementById('activeRoom').classList.add('hidden');
+  micOn=false;muted=false;
+  document.getElementById('micButton').textContent='🎙️ تشغيل المايك';
+  document.getElementById('muteButton').textContent='🔊 كتم الصوت عندي';
+}
+function toggleMic() {
+  micOn=!micOn;
+  document.getElementById('micButton').textContent=micOn?'🎙️ إغلاق المايك':'🎙️ تشغيل المايك';
+  updateRoomStatus();
+}
+function toggleMute() {
+  muted=!muted;
+  document.getElementById('muteButton').textContent=muted?'🔇 إلغاء كتم الصوت':'🔊 كتم الصوت عندي';
+  updateRoomStatus();
+}
+function updateRoomStatus() {
+  document.getElementById('roomStatus').textContent=
+    (micOn?'الميك مفتوح':'الميك مغلق')+' • '+(muted?'الصوت مكتوم عندك':'الصوت مسموع');
+}
+function saveName() {
+  let value=document.getElementById('nameInput').value.trim();
+  if(!value){toast('اكتبي الاسم أولاً');return;}
+  document.getElementById('profileName').textContent=value;
+  toast('تم تغيير الاسم في العرض التجريبي');
 }
 </script>
 </body>
